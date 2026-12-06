@@ -1,27 +1,60 @@
-*.log
-.DS_Store
-.env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-/.codex
-/.cursor/
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
-/auth.json
+# Dependencies
 /node_modules
+/vendor
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build & public artifacts
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
+
+# Storage, backups, & database dumps
 /storage/*.key
 /storage/pail
-/vendor
+/storage/app/backups/*
+!/storage/app/backups/.gitignore
+*.sql
+*.sqlite
+*.sqlite-journal
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing & caches
+.phpunit.result.cache
+/.phpunit.cache
+/auth.json
+
+# IDE & editor configurations
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vscode
+/.zed
+.phpactor.json
 _ide_helper.php
+_ide_helper_models.php
+.phpstorm.meta.php
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Homestead / Vagrant
 Homestead.json
 Homestead.yaml
-Thumbs.db

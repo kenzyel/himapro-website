@@ -1,58 +1,173 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HIMAPRO TI SAKTI — Website & Sistem Informasi Organisasi
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website resmi sekaligus Sistem Informasi Manajemen Organisasi untuk **HIMAPRO TI SAKTI** (*Himpunan Mahasiswa Program Studi Teknologi Informasi*). Dibangun menggunakan **Laravel 13**, aplikasi ini menggabungkan halaman publik yang interaktif dengan panel admin lengkap berbasis Role-Based Access Control (RBAC) untuk mengelola kepengurusan, konten, administrasi, keuangan, hingga CMS landing page.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Halaman Publik (Frontend)
+- **Beranda Dinamis (Landing Page CMS)**: Bagian-bagian halaman utama dapat diatur urutannya, diaktifkan/nonaktifkan, dan diubah kontennya langsung dari panel admin.
+- **Profil Organisasi (`/tentang`)**: Menampilkan informasi umum organisasi, **Visi & Misi** (`/tentang/visi-misi`), dan **Sejarah** (`/tentang/sejarah`).
+- **Struktur Kepengurusan (`/struktur`)**: Menampilkan daftar departemen, jajaran pengurus, beserta halaman detail profil masing-masing pengurus.
+- **Galeri Kegiatan (`/gallery`)**: Menampilkan album dokumentasi kegiatan beserta foto-foto di dalamnya.
+- **Kontak & Pesan (`/kontak`)**: Formulir pengiriman pesan langsung ke admin dilengkapi informasi kontak resmi, media sosial, dan embed Google Maps.
+- **Antarmuka Interaktif & Responsif**: Mendukung navigasi mobile drawer, animasi scroll (AOS), counter statistik (CountUp.js), dan efek visual modern.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Panel Admin (`/admin`)
+- **Dashboard & Global Search (`Ctrl + K`)**: Ringkasan statistik organisasi serta pencarian cepat lintas modul langsung dari navbar admin.
+- **Manajemen Organisasi**: CRUD data **Pengurus**, **Departemen**, dan **Program Kerja**.
+- **Manajemen Konten**: CRUD **Agenda**, **Pengumuman**, **Partner**, serta **Galeri & Item Galeri** (mendukung unggah banyak foto).
+- **Administrasi Kesekretariatan**: Pencatatan **Notulensi Rapat**, arsip **Dokumen**, dan pengelolaan **Surat Masuk/Keluar**.
+- **Keuangan & Laporan PDF**: Pencatatan **Anggaran** dan transaksi **Keuangan**, dilengkapi fitur ekspor laporan **Keuangan**, **Program Kerja**, dan **Agenda** ke format **PDF** menggunakan DomPDF.
+- **Komunikasi**: Kotak masuk **Pesan** dari halaman kontak dengan pembaruan status dan fitur tandai semua sudah dibaca.
+- **Manajemen Sistem & Keamanan**:
+  - **RBAC (Role & Permission)** untuk kontrol akses granular di setiap modul.
+  - **Manajemen Pengguna & Profil Akun** (termasuk pembaruan password dan avatar).
+  - **Pengaturan Website (`Settings`)** untuk identitas situs, kontak, media sosial, SEO, periode aktif, dan mode maintenance.
+  - **Landing Page CMS** (atur urutan section, edit konten, toggle aktif/nonaktif, dan reset ke default).
+  - **Backup Database** langsung dari panel admin (unduh & kelola file `.sql`).
+  - **Activity Log** otomatis untuk memantau riwayat aktivitas admin.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi yang Dipakai
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend**: PHP `^8.3`, Laravel `^13.17`
+- **Database**: MySQL (konfigurasi default di `.env.example`, mendukung koneksi standar Laravel)
+- **PDF Generator**: `barryvdh/laravel-dompdf`
+- **Frontend**: Blade Templates, Bootstrap `5.3.3`, Bootstrap Icons `1.11.3`, AOS `2.3.4`, CountUp.js `2.10.1`
+- **Build Tool**: Vite `5.4`, `laravel-vite-plugin`, Axios
+- **Testing & Dev Tools**: PHPUnit / Pest, Laravel Pint, Laravel Pail, Laravel Tinker
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Cara Instalasi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Prasyarat
+Pastikan lingkungan lokal Anda sudah terpasang:
+- **PHP >= 8.3** (dengan ekstensi standar Laravel: `pdo_mysql`, `mbstring`, `openssl`, `gd`/`imagick`, dll.)
+- **Composer**
+- **Node.js & npm**
+- **MySQL / MariaDB**
 
-```bash
-composer require laravel/boost --dev
+### Langkah Instalasi
 
-php artisan boost:install
+1. **Clone repository**
+   ```bash
+   git clone https://github.com/kenzyel/himapro-website.git
+   cd himapro-website
+   ```
+
+2. **Install dependensi PHP dan JavaScript**
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. **Konfigurasi file environment**
+   Salin `.env.example` menjadi `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+   Sesuaikan konfigurasi database dan aplikasi pada file `.env`:
+   ```env
+   APP_NAME="HIMAPRO TI SAKTI"
+   APP_URL=http://localhost:8000
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=himapro_website
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+4. **Generate application key**
+   ```bash
+   php artisan key:generate
+   ```
+
+5. **Jalankan migrasi dan seeder database**
+   Pastikan database `himapro_website` sudah dibuat di MySQL, lalu jalankan:
+   ```bash
+   php artisan migrate --seed
+   ```
+   > **Catatan:** Seeder default (`DatabaseSeeder`) akan mengisi role & permission, departemen, pengurus contoh, pengaturan dasar, section landing page, serta akun Super Admin default (`admin@himapro.test` — segera ubah kredensial setelah login pertama di lingkungan produksi).
+
+6. **Buat symbolic link untuk storage publik**
+   ```bash
+   php artisan storage:link
+   ```
+
+7. **Build aset frontend & jalankan server pengembangan**
+   Untuk mode development (menjalankan Laravel server & Vite HMR):
+   ```bash
+   php artisan serve
+   npm run dev
+   ```
+   Atau gunakan script Composer bawaan:
+   ```bash
+   composer run dev
+   ```
+   Untuk build aset produksi:
+   ```bash
+   npm run build
+   ```
+
+8. **Akses aplikasi**
+   - Halaman Publik: `http://localhost:8000`
+   - Login Admin: `http://localhost:8000/admin/login`
+
+---
+
+## Struktur Folder
+
+```text
+himapro-website/
+├── app/
+│   ├── Console/Commands/       # Perintah Artisan kustom
+│   ├── Helpers/                # Helper global (SettingHelper.php)
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Admin/          # Controller panel admin (Dashboard, Organisasi, Keuangan, CMS, Backup, dll.)
+│   │   │   └── Frontend/       # Controller halaman publik (Home, About, Struktur, Gallery, Contact)
+│   │   └── Middleware/         # Middleware autentikasi admin, role, dan permission
+│   ├── Models/                 # Model Eloquent (Pengurus, Departemen, ProgramKerja, Keuangan, dll.)
+│   ├── Observers/              # Model observer (ActivityLogObserver)
+│   ├── Providers/              # Service providers aplikasi
+│   ├── Services/               # Service layer (ActivityLog, FileUpload, Notification, Permission, Report)
+│   └── View/                   # View composers / komponen tampilan
+├── bootstrap/                  # File inisialisasi framework Laravel
+├── config/                     # Konfigurasi aplikasi Laravel
+├── database/
+│   ├── factories/              # Model factories untuk testing
+│   ├── migrations/             # Skema migrasi database
+│   └── seeders/                # Seeder data awal (Role, Permission, Admin, Settings, LandingSection, dll.)
+├── public/                     # Entry point publik (index.php, favicon, robots.txt)
+├── resources/
+│   ├── css/                    # Stylesheet aplikasi & frontend
+│   ├── js/                     # Script interaksi frontend, sidebar admin, & global search
+│   └── views/
+│       ├── admin/              # Template Blade panel admin
+│       ├── frontend/           # Template Blade halaman publik
+│       ├── layouts/            # Layout utama (app.blade.php & admin.blade.php)
+│       └── partials/           # Komponen parsial (navbar, sidebar, footer, alerts, dll.)
+├── routes/
+│   ├── web.php                 # Routing halaman publik
+│   ├── admin.php               # Routing panel admin & autentikasi
+│   ├── api.php                 # Routing API
+│   └── console.php             # Routing console
+├── storage/                    # File unggahan, cache, log, dan hasil backup database
+├── tests/                      # Pengujian otomatis (Feature & Unit)
+├── .env.example                # Contoh konfigurasi environment
+├── composer.json               # Daftar dependensi & script PHP
+├── package.json                # Daftar dependensi & script Frontend
+└── vite.config.js              # Konfigurasi bundler Vite
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Lisensi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proyek ini dilisensikan di bawah **MIT License**. Lihat file [LICENSE](LICENSE) untuk informasi lebih lanjut.
