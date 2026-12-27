@@ -4,6 +4,31 @@ Website resmi sekaligus Sistem Informasi Manajemen Organisasi untuk **HIMAPRO TI
 
 ---
 
+## Tampilan Aplikasi
+
+<p align="center">
+  <img src="docs/screenshots/homepage.png" alt="Beranda HIMAPRO TI SAKTI dengan hero dan statistik organisasi" width="100%" />
+</p>
+<p align="center"><em>Beranda publik — navigasi, identitas organisasi, dan statistik dinamis.</em></p>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><strong>Dashboard Admin</strong><br><img src="docs/screenshots/admin-dashboard.png" alt="Dashboard admin dengan statistik dan grafik keuangan" width="100%" /></td>
+    <td width="50%" align="center"><strong>Manajemen Keuangan</strong><br><img src="docs/screenshots/manajemen-keuangan.png" alt="Pencatatan transaksi dan ringkasan keuangan" width="100%" /></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><strong>Landing Page CMS</strong><br><img src="docs/screenshots/landing-page-cms.png" alt="Pengelolaan section landing page dari panel admin" width="100%" /></td>
+    <td width="50%" align="center"><strong>Profil Organisasi</strong><br><img src="docs/screenshots/profil-organisasi.png" alt="Halaman profil organisasi HIMAPRO" width="100%" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><strong>Login Admin</strong><br><img src="docs/screenshots/admin-login.png" alt="Halaman autentikasi admin" width="66%" /></td>
+  </tr>
+</table>
+
+> Seluruh screenshot diambil dari aplikasi Laravel yang berjalan secara lokal pada versi kode di repositori ini. Nama pengurus, aktivitas, statistik, dan angka keuangan menggunakan data simulasi, bukan data asli organisasi.
+
+---
+
 ## Fitur Utama
 
 ### Halaman Publik (Frontend)
